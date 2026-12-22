@@ -1,0 +1,168 @@
+@import "tailwindcss";
+
+@theme {
+  --font-display: "Oswald", "Arial Narrow", Impact, sans-serif;
+  --font-sans: "Manrope", system-ui, -apple-system, sans-serif;
+  --font-mono: "IBM Plex Mono", ui-monospace, SFMono-Regular, monospace;
+
+  --color-desert-bg: #12100c;
+  --color-desert-surface: #1a1711;
+  --color-desert-elevated: #231e16;
+  --color-desert-amber: #d9a520;
+  --color-desert-amber-bright: #ebb835;
+  --color-desert-sand: #f2ece1;
+  --color-desert-dust: #a89f8d;
+  --color-crystal-blue: #6fb2d2;
+}
+
+@layer base {
+  html {
+    scroll-behavior: smooth;
+    background-color: #12100c;
+    color: #f2ece1;
+  }
+
+  body {
+    font-family: var(--font-sans);
+    background-color: #12100c;
+    color: #f2ece1;
+    overflow-x: hidden;
+  }
+
+  h1, h2, h3, .font-display {
+    font-family: var(--font-display);
+  }
+}
+
+/* Yellow New Mexico desert grading veil */
+.desert-grade {
+  filter: sepia(0.18) saturate(1.14) contrast(1.06) brightness(0.96);
+}
+
+/* Subtle film grain texture for Breaking Bad desert cinema vibe */
+.desert-grain {
+  background-image: radial-gradient(rgba(242, 236, 225, 0.04) 1px, transparent 0);
+  background-size: 4px 4px;
+}
+
+/* Compositor-only rising steam vapor animations */
+@keyframes steamRiseSlow {
+  0% {
+    transform: translate3d(0, 18%, 0) scale(0.88);
+    opacity: 0;
+  }
+  20% {
+    opacity: 0.34;
+  }
+  55% {
+    opacity: 0.24;
+  }
+  100% {
+    transform: translate3d(8%, -42%, 0) scale(1.38);
+    opacity: 0;
+  }
+}
+
+@keyframes steamRiseAlt {
+  0% {
+    transform: translate3d(0, 22%, 0) scale(0.92);
+    opacity: 0;
+  }
+  25% {
+    opacity: 0.28;
+  }
+  60% {
+    opacity: 0.18;
+  }
+  100% {
+    transform: translate3d(-10%, -48%, 0) scale(1.45);
+    opacity: 0;
+  }
+}
+
+@keyframes steamDriftHorizontal {
+  0% {
+    transform: translate3d(-6%, 10%, 0) scale(1);
+    opacity: 0;
+  }
+  30% {
+    opacity: 0.22;
+  }
+  70% {
+    opacity: 0.16;
+  }
+  100% {
+    transform: translate3d(14%, -28%, 0) scale(1.26);
+    opacity: 0;
+  }
+}
+
+.steam-plume-a {
+  animation: steamRiseSlow 11s ease-in-out infinite;
+  will-change: transform, opacity;
+}
+
+.steam-plume-b {
+  animation: steamRiseAlt 14s ease-in-out infinite;
+  will-change: transform, opacity;
+}
+
+.steam-plume-c {
+  animation: steamDriftHorizontal 16s ease-in-out infinite;
+  will-change: transform, opacity;
+}
+
+/* Range input styling matching rugged desert amber */
+input[type="range"].amber-slider {
+  -webkit-appearance: none;
+  appearance: none;
+  background: transparent;
+  cursor: pointer;
+}
+
+input[type="range"].amber-slider::-webkit-slider-runnable-track {
+  height: 4px;
+  background: rgba(242, 236, 225, 0.18);
+}
+
+input[type="range"].amber-slider::-webkit-slider-thumb {
+  -webkit-appearance: none;
+  appearance: none;
+  width: 18px;
+  height: 18px;
+  margin-top: -7px;
+  background: #d9a520;
+  border: 2px solid #12100c;
+  border-radius: 2px;
+  transition: transform 150ms ease;
+}
+
+input[type="range"].amber-slider::-webkit-slider-thumb:hover {
+  transform: scale(1.12);
+}
+
+input[type="range"].amber-slider::-moz-range-track {
+  height: 4px;
+  background: rgba(242, 236, 225, 0.18);
+}
+
+input[type="range"].amber-slider::-moz-range-thumb {
+  width: 18px;
+  height: 18px;
+  background: #d9a520;
+  border: 2px solid #12100c;
+  border-radius: 2px;
+}
+
+@media (prefers-reduced-motion: reduce) {
+  html {
+    scroll-behavior: auto;
+  }
+
+  .steam-plume-a,
+  .steam-plume-b,
+  .steam-plume-c {
+    animation: none !important;
+    opacity: 0.14;
+  }
+}
